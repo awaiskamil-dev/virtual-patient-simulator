@@ -1,7 +1,7 @@
 package models;
 
 public class Drug{
-  private int F;
+  private double F;
   private double ka;
   private double CLstd;
   private double Vstd;
@@ -20,7 +20,7 @@ public class Drug{
   Drug(){
 
     }
-    Drug(int F,double ka, double CL,double Vstd, double k12, double k21,
+    Drug(double F,double ka, double CL,double Vstd, double k12, double k21,
         double Clow, double Chigh, double Ctarget,double E0, double Emax, double EC50,
         double y, double ke0, double slope){
                 this.F=F;
