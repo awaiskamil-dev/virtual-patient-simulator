@@ -7,29 +7,31 @@ public class RK4Solver implements NumericalSolver{
     double stepSize,
     DerivativeFunction derivative
   ){
+    SolverValidation.validateInputs(time, state, stepSize, derivative);
+
     // calculate k1
-    double[] k1 = derivative.calculate(time, state);
+    double[] k1 = SolverValidation.evaluate(derivative, time, state);
 
     // calculate k2
     double[] temp2 = new double[state.length];
     for(int i = 0; i < state.length; i++){
       temp2[i] = state[i] + stepSize/2.0 * k1[i];
     } 
-    double[] k2 = derivative.calculate(time + stepSize/2, temp2);
+    double[] k2 = SolverValidation.evaluate(derivative, time + stepSize/2, temp2);
 
     // calculate k3
     double[] temp3 = new double[state.length];
     for(int i = 0; i < state.length; i++){
       temp3[i] = state[i] + stepSize/2.0 * k2[i];
     } 
-    double[] k3 = derivative.calculate(time + stepSize/2, temp3);
+    double[] k3 = SolverValidation.evaluate(derivative, time + stepSize/2, temp3);
 
     // calculate k4
     double[] temp4 = new double[state.length];
     for(int i = 0; i < state.length; i++){
       temp4[i] = state[i] + stepSize * k3[i];
     } 
-    double[] k4 = derivative.calculate(time + stepSize, temp4);
+    double[] k4 = SolverValidation.evaluate(derivative, time + stepSize, temp4);
 
     // calculate next state
     double[] nextState = new double[state.length];

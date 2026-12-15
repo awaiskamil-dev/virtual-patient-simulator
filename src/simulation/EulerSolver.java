@@ -7,7 +7,9 @@ public class EulerSolver implements NumericalSolver{
     double stepSize,
     DerivativeFunction derivative
   ){
-    double[] derivatives = derivative.calculate(time, state);
+    SolverValidation.validateInputs(time, state, stepSize, derivative);
+
+    double[] derivatives = SolverValidation.evaluate(derivative, time, state);
     double[] nextState = new double[state.length];
 
     for(int i = 0; i < state.length; i++){
