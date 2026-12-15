@@ -15,18 +15,27 @@ public class VirtualPopulation {
   private Drug d;
   private Random r;
   public VirtualPopulation(double meanwt,double sdwt,int N,long seed,double omegaCL,double omegaV){
-    if (sdwt < 0 || N <= 0 ||omegaCL < 0 || omegaV < 0||meanwt<=0) {
-            throw new IllegalArgumentException("Invalid population parameters!");
-    }
     this.meanwt=meanwt;
     this.sdwt=sdwt;
     this.N = N;
     this.seed = seed;
     this.omegacl = omegaCL;
     this.omegaV = omegaV;
-    ArrayList<Patient> patient = new ArrayList<>();
+    patient = new ArrayList<>();
+    validate();
   }
+  private void validate() {
+    if (sdwt < 0 || N <= 0 || omegacl < 0 || omegaV < 0 || meanwt <= 0) {
+        throw new IllegalArgumentException("Invalid population parameters!");
+    }
+    if (sdwt == 0 && (meanwt < 40 || meanwt > 150)) {
+        throw new IllegalArgumentException("Mean weight must be 40-150 kg when SD is 0");
+    }
+    }
   public void generatePopulation(Drug d){
+    if (d == null) {
+        throw new IllegalArgumentException("Drug cannot be null!");
+    }
     patient.clear();
     r=new Random(seed);
     for(int i=0;i<N;i++){
