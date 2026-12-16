@@ -1,26 +1,23 @@
 package models;
 
 public class Drug{
-  private int F;
-  private double ka;
-  private double CLstd;
-  private double Vstd;
-  private double k12;
-  private double k21;
-  private double Clow;
-  private double Chigh;
-  private double Ctarget;
+  private final double F;
+  private final double ka;
+  private final double CLstd;
+  private final double Vstd;
+  private final double k12;
+  private final double k21;
+  private final double Clow;
+  private final double Chigh;
+  private final double Ctarget;
   //Pharmacodynamic constant
-  private double E0;
-  private double Emax;
-  private double EC50;
-  private double y;
-    private double ke0;
-  private double slope;
-  Drug(){
-
-    }
-    Drug(int F,double ka, double CL,double Vstd, double k12, double k21,
+  private final double E0;
+  private final double Emax;
+  private final double EC50;
+  private final double y;
+  private final double ke0;
+  private final double slope;
+    public Drug(double F,double ka, double CL,double Vstd, double k12, double k21,
         double Clow, double Chigh, double Ctarget,double E0, double Emax, double EC50,
         double y, double ke0, double slope){
                 this.F=F;
@@ -55,7 +52,7 @@ public class Drug{
     public double getGamma() { return y; }
     public double getKe0() { return ke0; }
     public double getSlope() { return slope; }
-    public void validate() {
+    private void validate() {
         if (F < 0 || F > 1) {
         throw new IllegalArgumentException("F must be between 0 and 1");
         }
@@ -81,6 +78,9 @@ public class Drug{
         }
         if(Emax < 0||EC50 <= 0 || y <= 0 || ke0 <= 0) {
             throw new IllegalArgumentException("Cannot be negative");
+        }
+        if(slope < 0){
+        throw new IllegalArgumentException("Slope cannot be negative");
         }
 }
 }
