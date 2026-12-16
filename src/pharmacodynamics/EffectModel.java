@@ -28,13 +28,13 @@ public class EffectModel {
     }
     return (drug.getE0()+drug.getSlope()*C);
   }
-  public double calculaterespone(double C,double Ce){
+  public double effectsitederivative(double C,double Ce){
     if(C<0||Ce<0){
         throw new IllegalArgumentException("Cannot be negative");
     }
     return (drug.getKe0()*(C-Ce));
   }
-  public double getCe(){
+  public double getinitialCe(){
     return 0.0;
   }
 }
