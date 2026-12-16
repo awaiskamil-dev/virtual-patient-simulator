@@ -79,5 +79,8 @@ public class Drug{
         if(Emax < 0||EC50 <= 0 || y <= 0 || ke0 <= 0) {
             throw new IllegalArgumentException("Cannot be negative");
         }
+        if(slope < 0){
+        throw new IllegalArgumentException("Slope cannot be negative");
+        }
 }
 }
