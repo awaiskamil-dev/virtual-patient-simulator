@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class PKAnalyzer {
   private ArrayList<Double>time;
   private ArrayList<Double>concentration;
-  PKAnalyzer(ArrayList<Double>t,ArrayList<Double>c){
+  public PKAnalyzer(ArrayList<Double>t,ArrayList<Double>c){
     if(c.isEmpty()){
     throw new IllegalStateException("No concentration data");
     }
@@ -42,7 +42,7 @@ public class PKAnalyzer {
         double c2=concentration.get(i+1);
         double t1 = time.get(i);
         double t2 = time.get(i + 1);
-        auc+=((c1+c2/2))*(t2-t1);
+        auc+=((c1+c2)/2.0)*(t2-t1);
     }
     return auc;
   }
@@ -80,7 +80,7 @@ public class PKAnalyzer {
         n+=x*y;
         d+=x*x;
     }
-    if(d<0){
+    if(d<=0){
         return -1;
     }
     double slope=n/d;
@@ -91,7 +91,7 @@ public class PKAnalyzer {
     double halflife=Math.log(2)/lemda;
     return halflife;
   }
-  public double accumulateratio(double interval,double lastdose){
+  public double calculateaccumulateratio(double interval,double lastdose){
     double first=0;
     double last=0;
     for(int i=0;i<concentration.size();i++){
