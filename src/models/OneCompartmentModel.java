@@ -1,23 +1,12 @@
 package models;
 
-import simulation.DerivativeFunction;
-
 public class OneCompartmentModel extends CompartmentModel{
 
-  private final double clearance;
   private final double eliminationRate;
 
-  public OneCompartmentModel(double clearance, double volume) {
-
-    if (!Double.isFinite(clearance) || clearance <= 0) {
-      throw new IllegalArgumentException(
-        "Clearance must be positive and finite."
-      );
-    }
-
+  public OneCompartmentModel(double volume, double eliminationRate) {
     super(volume);
-    this.clearance = clearance;
-    this.eliminationRate = clearance / volume;
+    this.eliminationRate = eliminationRate;
   }
 
   public double[] calculate(double time, double[] state) {
@@ -28,17 +17,7 @@ public class OneCompartmentModel extends CompartmentModel{
       );
     }
 
-    if (state == null || state.length != 1) {
-      throw new IllegalArgumentException(
-        "One-compartment model requires exactly one state variable."
-      );
-    }
-
-    if (!Double.isFinite(state[0])) {
-      throw new IllegalArgumentException(
-        "Drug amount must be finite."
-      );
-    }
+    validateState(state);
 
     double amount = state[0];
 
@@ -48,18 +27,9 @@ public class OneCompartmentModel extends CompartmentModel{
   }
 
   public double calculateConcentration(double[] state) {
-    
-    if (!Double.isFinite(state[0])) {
-      throw new IllegalArgumentException(
-        "Drug amount must be finite."
-      );
-    }
+    validateState(state);
 
     return state[0] / centralVolume;
-  }
-
-  public double getClearance() {
-    return clearance;
   }
 
   public double getEliminationRate() {

@@ -1,6 +1,65 @@
 package models;
 
-public class TwoCompartmentModel {
+public class TwoCompartmentModel extends CompartmentModel{
+  private final double clearance;
+  private final double k10;
+  private final double k12;
+  private final double k21;
 
-  
+  public TwoCompartmentModel(double clearance, double centralVolume, double k12, double k21){
+    super(centralVolume);
+
+    if (!Double.isFinite(clearance) || clearance <= 0) {
+      throw new IllegalArgumentException(
+        "Clearance must be positive and finite."
+      );
+    }
+    this.clearance = clearance;
+    this.k10 = clearance / centralVolume;   
+    this.k12 = k12;
+    this.k21 = k21;
+  }
+
+  public double[] calculate(double time, double[] state){
+    if (!Double.isFinite(time)) {
+      throw new IllegalArgumentException(
+        "Time must be finite."
+      );
+    }
+
+    validateState(state);
+
+    double A1 = state[0];
+    double A2 = state[1];
+
+    double dA1_dt = - ((k10 + k12) * A1) + (k21*A2);  // need to add Rin(t)
+    double dA2_dt = (k12*A1) - (k21*A2); 
+
+    return new double[]{dA1_dt, dA2_dt};
+  }
+
+  public double calculateConcentration(double[] state){
+    validateState(state);
+    return state[0] / centralVolume;
+  }
+
+  public int getStateSize(){
+    return 2;
+  }
+
+  public double getClearance(){
+    return clearance;
+  }
+
+  public double getk10(){
+    return k10;
+  }
+
+  public double getk12(){
+    return k12;
+  }
+
+  public double getk21(){
+    return k21;
+  }
 }
