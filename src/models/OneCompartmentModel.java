@@ -6,6 +6,11 @@ public class OneCompartmentModel extends CompartmentModel{
 
   public OneCompartmentModel(double volume, double eliminationRate) {
     super(volume);
+    if (!Double.isFinite(eliminationRate) || eliminationRate <= 0) {
+      throw new IllegalArgumentException(
+        "Elimination rate must be positive and finite."
+      );
+    }
     this.eliminationRate = eliminationRate;
   }
 
