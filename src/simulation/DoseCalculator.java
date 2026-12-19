@@ -185,9 +185,9 @@ public double findSuitableDose(double minDose,double maxDose,double doseStep,dou
                 DerivativeFunction infusionDerivative = (t, s) -> {
                     double[] result = ivModel.calculate(t, s);
 
-                    if (t >= doseTime && t < infusionEnd) {
-                        result[0] += rate;
-                    }
+                    // This integration segment ends exactly at infusionEnd.
+                    // Include its endpoint in solver stages; the next segment has no input.
+                    result[0] += rate;
 
                     return result;
                 };

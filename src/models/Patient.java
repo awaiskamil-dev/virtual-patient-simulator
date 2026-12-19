@@ -37,6 +37,12 @@ public class Patient {
      public double getWT() {
         return Wt;
     }
+    public double getEtaCL() {
+        return etacl;
+    }
+    public double getEtaV() {
+        return etav;
+    }
     public double getCL() {
         return CL;
     }

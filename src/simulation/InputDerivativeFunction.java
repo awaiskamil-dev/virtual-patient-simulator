@@ -3,6 +3,7 @@ package simulation;
 import models.OneCompartmentModel;
 import models.TwoCompartmentModel;
 import models.CompartmentModel;
+import models.OralTwoCompartmentModel;
 
 public class InputDerivativeFunction implements DerivativeFunction {
 
@@ -38,6 +39,10 @@ public class InputDerivativeFunction implements DerivativeFunction {
         .calculateWithInput(time, state, inputRate);
     }
 
-    return model.calculate(time, state);
+    double[] derivative = model.calculate(time, state);
+    if (model instanceof OralTwoCompartmentModel) {
+      derivative[1] += inputRate;
+    }
+    return derivative;
   }
 }
