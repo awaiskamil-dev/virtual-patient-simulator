@@ -48,10 +48,7 @@ public class RK45Solver implements NumericalSolver {
     );
 
     // Keep the initial step within the defined limits
-    double h = Math.max(
-      minStepSize,
-      Math.min(maxStepSize, stepSize)
-    );
+    double h = Math.min(stepSize, maxStepSize);
 
     // Attempt the step until accepted
     for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
@@ -186,12 +183,26 @@ public class RK45Solver implements NumericalSolver {
         );
       }
 
-      // Calculate new step-size
-      double nextStepSize = h * Math.min(5, Math.max(0.2, 0.9 * Math.pow(tolerance/error, 0.2)));
-      nextStepSize = Math.max(minStepSize, Math.min(maxStepSize, nextStepSize));
+      // Calculate the adaptive step-size factor
+      double factor;
+
+      if (error == 0.0) {
+        factor = 5.0;
+      } else {
+        factor = 0.9 * Math.pow(tolerance / error, 0.2);
+        factor = Math.min(5.0, Math.max(0.2, factor));
+      }
+
+      // Calculate proposed next step size
+      double proposedStepSize = h * factor;
 
       // Accept or reject the step
       if (error <= tolerance) {
+        double nextStepSize = Math.max(
+          minStepSize,
+          Math.min(maxStepSize, proposedStepSize)
+        );
+
         return new StepResult(
           x5,
           h,
@@ -200,7 +211,7 @@ public class RK45Solver implements NumericalSolver {
       }
 
       // Reject: state and time remain unchanged.
-      // Retry using the smaller step size.
+      // Do not retry below the minimum step size.
       if (h <= minStepSize) {
         throw new ArithmeticException(
           "Required accuracy cannot be achieved "
@@ -208,9 +219,12 @@ public class RK45Solver implements NumericalSolver {
         );
       }
 
-      h = nextStepSize;
+      h = Math.max(
+        minStepSize,
+        Math.min(maxStepSize, proposedStepSize)
+      );
     }
-
+    
     throw new ArithmeticException(
       "RK45 exceeded the maximum number of attempts."
     );

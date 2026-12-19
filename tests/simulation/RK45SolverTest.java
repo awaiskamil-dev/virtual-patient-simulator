@@ -7,6 +7,7 @@ import simulation.StepResult;
 public class RK45SolverTest {
 
   public static void main(String[] args) {
+    testStepSmallerThanMinimum();
 
     // Drug elimination model: dA/dt = -0.2A
     DerivativeFunction testModel = (time, state) ->
@@ -65,5 +66,31 @@ public class RK45SolverTest {
     } else {
       System.out.println("\nTEST FAILED");
     }
+  }
+
+  public static void testStepSmallerThanMinimum() {
+    RK45Solver solver = new RK45Solver(
+      1e-6,
+      0.001,
+      0.5
+    );
+
+    DerivativeFunction model = (time, state) ->
+      new double[]{0.0};
+
+    StepResult result = solver.step(
+      0.0,
+      new double[]{100.0},
+      0.0005,
+      model
+    );
+
+    if (Math.abs(result.getStepSizeUsed() - 0.0005) > 1e-12) {
+      throw new AssertionError(
+        "RK45 did not accept the short event-boundary step."
+      );
+    }
+
+    System.out.println("Short step test passed.");
   }
 }

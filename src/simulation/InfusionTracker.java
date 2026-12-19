@@ -75,6 +75,24 @@ public class InfusionTracker {
     return totalRate;
   }
 
+  public double getNextInfusionEndTime() {
+
+    double nextEndTime = Double.POSITIVE_INFINITY;
+
+    for (Dose dose : activeInfusions) {
+
+      double endTime =
+        dose.getAdministrationTime()
+        + dose.getInfusionDuration();
+
+      if (endTime < nextEndTime) {
+        nextEndTime = endTime;
+      }
+    }
+
+    return nextEndTime;
+  }
+
   public int getActiveInfusionCount() {
     return activeInfusions.size();
   }
