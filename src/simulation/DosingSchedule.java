@@ -1,4 +1,3 @@
-
 package simulation;
 
 import java.util.ArrayList;
@@ -108,6 +107,90 @@ public class DosingSchedule {
     }
   }
   
+  public void addLoadingDoseSchedule(
+    double loadingDoseAmount,
+    double maintenanceDoseAmount,
+    double interval,
+    int totalNumberOfDoses,
+    AdministrationRoute route,
+    double infusionDuration
+  ) {
+    if (!Double.isFinite(loadingDoseAmount)
+        || loadingDoseAmount <= 0) {
+      throw new IllegalArgumentException(
+        "Loading dose must be positive and finite."
+      );
+    }
+
+    if (!Double.isFinite(maintenanceDoseAmount)
+        || maintenanceDoseAmount <= 0) {
+      throw new IllegalArgumentException(
+        "Maintenance dose must be positive and finite."
+      );
+    }
+
+    if (!Double.isFinite(interval) || interval <= 0) {
+      throw new IllegalArgumentException(
+        "Dose interval must be positive and finite."
+      );
+    }
+
+    if (totalNumberOfDoses <= 0) {
+      throw new IllegalArgumentException(
+        "Total number of doses must be positive."
+      );
+    }
+
+    if (route == null) {
+      throw new IllegalArgumentException(
+        "Administration route cannot be null."
+      );
+    }
+
+    if (route == AdministrationRoute.IV_INFUSION) {
+      if (!Double.isFinite(infusionDuration)
+          || infusionDuration <= 0) {
+        throw new IllegalArgumentException(
+          "IV infusion requires a positive finite duration."
+        );
+      }
+    } else if (infusionDuration != 0) {
+      throw new IllegalArgumentException(
+        "Infusion duration is only applicable to IV infusion."
+      );
+    }
+
+    // Generate doses before modifying the actual schedule
+    List<Dose> newDoses = new ArrayList<>();
+
+    for (int i = 0; i < totalNumberOfDoses; i++) {
+      double amount = (i == 0)
+        ? loadingDoseAmount
+        : maintenanceDoseAmount;
+
+      double administrationTime = i * interval;
+
+      if (!Double.isFinite(administrationTime)) {
+        throw new IllegalArgumentException(
+          "Generated administration time is not finite."
+        );
+      }
+
+      newDoses.add(
+        new Dose(
+          amount,
+          administrationTime,
+          route,
+          infusionDuration
+        )
+      );
+    }
+
+    for (Dose dose : newDoses) {
+      addDose(dose);
+    }
+  }
+
   public List<Dose> getDoses() {
     return Collections.unmodifiableList(
       new ArrayList<>(doses)
