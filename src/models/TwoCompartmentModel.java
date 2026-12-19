@@ -28,9 +28,19 @@ public class TwoCompartmentModel extends CompartmentModel{
   }
 
   public double[] calculate(double time, double[] state){
+    return calculateWithInput(time, state, 0);
+  }
+
+  public double[] calculateWithInput(double time, double[] state, double inputRate){
     if (!Double.isFinite(time)) {
       throw new IllegalArgumentException(
         "Time must be finite."
+      );
+    }
+
+    if (!Double.isFinite(inputRate) || inputRate < 0) {
+      throw new IllegalArgumentException(
+        "Input rate must be non-negative and finite."
       );
     }
 
@@ -39,7 +49,7 @@ public class TwoCompartmentModel extends CompartmentModel{
     double A1 = state[0];
     double A2 = state[1];
 
-    double dA1_dt = - ((k10 + k12) * A1) + (k21*A2);  // need to add Rin(t)
+    double dA1_dt = inputRate - ((k10 + k12) * A1) + (k21*A2);
     double dA2_dt = (k12*A1) - (k21*A2); 
 
     return new double[]{dA1_dt, dA2_dt};
