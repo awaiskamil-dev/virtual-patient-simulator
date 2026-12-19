@@ -4,7 +4,8 @@ import models.AdministrationRoute;
 import models.Dose;
 import models.OneCompartmentModel;
 import simulation.DosingSchedule;
-import simulation.RK4Solver;
+import simulation.NumericalSolver;
+import simulation.RK45Solver;
 import simulation.SimulationEngine;
 import simulation.SimulationResult;
 import simulation.TimePoint;
@@ -20,7 +21,11 @@ public class SimulationEngineTest {
     OneCompartmentModel model =
       new OneCompartmentModel(30.0, 0.2);
 
-    RK4Solver solver = new RK4Solver();
+    NumericalSolver solver = new RK45Solver(
+      1e-6,
+      1e-5,
+      0.5
+    );
 
     // Test 1: Simulation without doses
     DosingSchedule emptySchedule = new DosingSchedule();

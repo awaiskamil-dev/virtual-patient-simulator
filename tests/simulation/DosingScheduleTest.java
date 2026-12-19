@@ -1,50 +1,67 @@
 package tests.simulation;
 
-import models.Dose;
 import models.AdministrationRoute;
+import models.Dose;
 import simulation.DosingSchedule;
 
 public class DosingScheduleTest {
 
   public static void main(String[] args) {
-
     DosingSchedule schedule = new DosingSchedule();
 
-    Dose dose1 = new Dose(
-      500, 8, AdministrationRoute.IV_BOLUS, 0
+    schedule.addRegularDoses(
+      100,
+      8,
+      4,
+      AdministrationRoute.IV_BOLUS,
+      0
     );
 
-    Dose dose2 = new Dose(
-      250, 0, AdministrationRoute.ORAL, 0
-    );
-
-    Dose dose3 = new Dose(
-      1000, 16, AdministrationRoute.IV_INFUSION, 2
-    );
-
-    schedule.addDose(dose1);
-    schedule.addDose(dose2);
-    schedule.addDose(dose3);
-
-    System.out.println("===== DOSING SCHEDULE =====");
-
-    for (int i = 0; i < schedule.getDoseCount(); i++) {
-
-      Dose dose = schedule.getDose(i);
-
-      System.out.println(
-        "Time: " + dose.getAdministrationTime()
-        + " h | Amount: " + dose.getAmount()
-        + " mg | Route: " + dose.getRoute()
-      );
+    if (schedule.getDoseCount() != 4) {
+      throw new AssertionError("Incorrect dose count.");
     }
 
-    System.out.println(
-      "\nTotal doses: " + schedule.getDoseCount()
+    double[] expectedTimes = {0, 8, 16, 24};
+
+    for (int i = 0; i < schedule.getDoseCount(); i++) {
+      Dose dose = schedule.getDose(i);
+
+      if (dose.getAmount() != 100) {
+        throw new AssertionError("Incorrect dose amount.");
+      }
+
+      if (dose.getAdministrationTime() != expectedTimes[i]) {
+        throw new AssertionError("Incorrect administration time.");
+      }
+
+      if (dose.getRoute() != AdministrationRoute.IV_BOLUS) {
+        throw new AssertionError("Incorrect administration route.");
+      }
+    }
+
+    System.out.println("Regular dosing schedule test passed!");
+
+    // Test regular IV infusions
+    DosingSchedule infusionSchedule = new DosingSchedule();
+
+    infusionSchedule.addRegularDoses(
+      500,
+      12,
+      3,
+      AdministrationRoute.IV_INFUSION,
+      4
     );
 
-    System.out.println(
-      "Schedule empty: " + schedule.isEmpty()
-    );
+    if (infusionSchedule.getDoseCount() != 3) {
+      throw new AssertionError("Incorrect infusion count.");
+    }
+
+    for (Dose dose : infusionSchedule.getDoses()) {
+      if (dose.getInfusionRate() != 125) {
+        throw new AssertionError("Incorrect infusion rate.");
+      }
+    }
+
+    System.out.println("Regular infusion schedule test passed!");
   }
 }

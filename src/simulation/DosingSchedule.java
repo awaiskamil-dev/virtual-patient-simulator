@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import models.AdministrationRoute;
 import models.Dose;
 
 public class DosingSchedule {
@@ -34,6 +35,79 @@ public class DosingSchedule {
     doses.add(index, dose);
   }
 
+  public void addRegularDoses(
+    double amount,
+    double interval,
+    int numberOfDoses,
+    AdministrationRoute route,
+    double infusionDuration
+  ) {
+    // Validate schedule inputs
+    if (!Double.isFinite(amount) || amount <= 0) {
+      throw new IllegalArgumentException(
+        "Dose amount must be positive and finite."
+      );
+    }
+
+    if (!Double.isFinite(interval) || interval <= 0) {
+      throw new IllegalArgumentException(
+        "Dose interval must be positive and finite."
+      );
+    }
+
+    if (numberOfDoses <= 0) {
+      throw new IllegalArgumentException(
+        "Number of doses must be positive."
+      );
+    }
+
+    if (route == null) {
+      throw new IllegalArgumentException(
+        "Administration route cannot be null."
+      );
+    }
+
+    if (route == AdministrationRoute.IV_INFUSION) {
+      if (!Double.isFinite(infusionDuration)
+          || infusionDuration <= 0) {
+        throw new IllegalArgumentException(
+          "IV infusion requires a positive finite duration."
+        );
+      }
+    } else if (infusionDuration != 0) {
+      throw new IllegalArgumentException(
+        "Infusion duration is only applicable to IV infusion."
+      );
+    }
+
+    // Generate all doses before modifying the actual schedule
+    List<Dose> newDoses = new ArrayList<>();
+
+    for (int i = 0; i < numberOfDoses; i++) {
+      double administrationTime = i * interval;
+
+      if (!Double.isFinite(administrationTime)) {
+        throw new IllegalArgumentException(
+          "Generated administration time is not finite."
+        );
+      }
+
+      Dose dose = new Dose(
+        amount,
+        administrationTime,
+        route,
+        infusionDuration
+      );
+
+      newDoses.add(dose);
+    }
+
+    // Add doses while preserving chronological order
+    for (Dose dose : newDoses) {
+      addDose(dose);
+    }
+  }
+  
   public List<Dose> getDoses() {
     return Collections.unmodifiableList(
       new ArrayList<>(doses)
