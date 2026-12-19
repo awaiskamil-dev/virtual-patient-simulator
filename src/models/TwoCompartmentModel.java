@@ -14,6 +14,13 @@ public class TwoCompartmentModel extends CompartmentModel{
         "Clearance must be positive and finite."
       );
     }
+    if (!Double.isFinite(k12) || k12 < 0 ||
+        !Double.isFinite(k21) || k21 < 0) {
+      throw new IllegalArgumentException(
+        "k12 and k21 must be non-negative and finite."
+      );
+    }
+
     this.clearance = clearance;
     this.k10 = clearance / centralVolume;   
     this.k12 = k12;
@@ -51,15 +58,15 @@ public class TwoCompartmentModel extends CompartmentModel{
     return clearance;
   }
 
-  public double getk10(){
+  public double getK10(){
     return k10;
   }
 
-  public double getk12(){
+  public double getK12(){
     return k12;
   }
 
-  public double getk21(){
+  public double getK21(){
     return k21;
   }
 }

@@ -42,7 +42,7 @@ public class TwoCompartmentModelTest {
     System.out.println("Two Compartment Model Test");
     System.out.println("--------------------------");
 
-    System.out.println("k10: " + model.getk10());
+    System.out.println("k10: " + model.getK10());
     System.out.println("dA1/dt: " + derivatives[0]);
     System.out.println("dA2/dt: " + derivatives[1]);
     System.out.println(
@@ -52,7 +52,7 @@ public class TwoCompartmentModelTest {
 
     // Assertions
     check(
-      Math.abs(model.getk10() - expectedK10) < 1e-9,
+      Math.abs(model.getK10() - expectedK10) < 1e-9,
       "k10 calculation"
     );
 
