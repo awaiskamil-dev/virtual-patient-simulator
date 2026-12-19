@@ -191,6 +191,52 @@ public class DosingSchedule {
     }
   }
 
+  public double calculateEndTime(double followUpDuration) {
+    if (doses.isEmpty()) {
+      throw new IllegalStateException(
+        "Cannot calculate end time for an empty dosing schedule."
+      );
+    }
+
+    if (!Double.isFinite(followUpDuration)
+        || followUpDuration < 0) {
+      throw new IllegalArgumentException(
+        "Follow-up duration must be non-negative and finite."
+      );
+    }
+
+    double lastAdministrationEndTime = 0;
+
+    for (Dose dose : doses) {
+      double completionTime = dose.getAdministrationTime();
+
+      if (dose.getRoute() == AdministrationRoute.IV_INFUSION) {
+        completionTime += dose.getInfusionDuration();
+      }
+
+      if (!Double.isFinite(completionTime)) {
+        throw new ArithmeticException(
+          "Dose completion time is not finite."
+        );
+      }
+
+      lastAdministrationEndTime = Math.max(
+        lastAdministrationEndTime,
+        completionTime
+      );
+    }
+
+    double endTime = lastAdministrationEndTime + followUpDuration;
+
+    if (!Double.isFinite(endTime)) {
+      throw new ArithmeticException(
+        "Calculated simulation end time is not finite."
+      );
+    }
+
+    return endTime;
+  }
+
   public List<Dose> getDoses() {
     return Collections.unmodifiableList(
       new ArrayList<>(doses)
