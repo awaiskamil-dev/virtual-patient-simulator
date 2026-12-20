@@ -1,84 +1,423 @@
 # Virtual Patient Simulator
 
-A Java Swing desktop application for the pharmacokinetic and pharmacodynamic backend on `GUImustafa`. The supplied patient, drug and population values are illustrative examples. All times are in hours, doses and compartment amounts in mg, concentrations in mg/L, clearance in L/h and volume in L.
+A Java-based desktop application that simulates drug behaviour within the human body using **pharmacokinetic (PK)** and **pharmacodynamic (PD)** models.
 
-## Build, run and test
+The application allows users to configure patients, drugs, dosing regimens and simulation parameters, then analyse drug concentration and therapeutic effects over time. It also supports virtual patient population simulations to explore how individual variability affects drug response.
 
-Use a **JDK 8 or newer**, with `java` and `javac` on `PATH`. There are no third-party GUI or test dependencies. The source uses Java 8 APIs and syntax; the scripts select `--release 8` on newer JDKs and `-source 8 -target 8` on JDK 8.
+This project was developed as a university Object-Oriented Programming (OOP) project by a team of three members.
 
-From the repository directory on Linux/macOS (or a POSIX shell on Windows):
+---
 
-```sh
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Key Features](#key-features)
+- [Technologies Used](#technologies-used)
+- [System Architecture](#system-architecture)
+- [Team Responsibilities](#team-responsibilities)
+- [Pharmacokinetic Models](#pharmacokinetic-models)
+- [Numerical Methods](#numerical-methods)
+- [Virtual Patient Population](#virtual-patient-population)
+- [Installation and Execution](#installation-and-execution)
+- [Testing](#testing)
+- [Screenshots](#screenshots)
+- [Limitations](#limitations)
+
+---
+
+## Project Overview
+
+The Virtual Patient Simulator provides an interactive environment for exploring how drugs are absorbed, distributed, metabolised and eliminated within a simulated human body.
+
+Users can:
+
+- Configure patient characteristics and drug parameters.
+- Select pharmacokinetic compartment models.
+- Create different dosing schedules.
+- Simulate drug concentration over time.
+- Evaluate pharmacodynamic responses.
+- Analyse important pharmacokinetic metrics.
+- Generate and simulate virtual patient populations.
+- Export simulation results for further analysis.
+
+The project combines mathematical modelling, numerical computation, object-oriented programming and graphical user interface development into one integrated application.
+
+**Disclaimer:** This application is intended for educational and simulation purposes only. Its results are not validated clinical predictions or medical dosing recommendations.
+
+---
+
+## Key Features
+
+### 1. Patient and Drug Configuration
+- Configure patient weight and individual variability parameters.
+- Define drug bioavailability, clearance, volume of distribution and absorption rate.
+- Configure compartment transfer rates and therapeutic concentration ranges.
+- Set pharmacodynamic parameters.
+
+### 2. Dosing Management
+- Single-dose administration.
+- Repeated dosing schedules.
+- Loading and maintenance dose regimens.
+- Intravenous bolus administration.
+- Intravenous infusion.
+- Oral administration.
+- Custom editable dosing schedules.
+- Support for mixed administration routes where permitted by the selected model.
+
+### 3. Pharmacokinetic Simulation
+- One-compartment model.
+- Two-compartment model.
+- Oral two-compartment model.
+- Simulation using multiple numerical integration methods.
+- Concentration-time data generation.
+- Compartment amount tracking.
+
+### 4. Pharmacodynamic Simulation
+- Linear pharmacodynamic response.
+- Sigmoid Emax response.
+- Optional effect-site concentration modelling.
+- Simulation of drug effects alongside concentration profiles.
+
+### 5. Dose Calculation and Analysis
+- Target-based loading and maintenance dose calculations.
+- Suitable-dose search within supported configurations.
+- Maximum concentration (Cmax).
+- Time to maximum concentration (Tmax).
+- Area under the concentration-time curve (AUC).
+- Terminal half-life estimation.
+- Drug accumulation analysis.
+- Therapeutic-window duration.
+- Steady-state average concentration where applicable.
+
+### 6. Virtual Patient Population
+- Generate multiple virtual patients.
+- Configure population size and weight distribution.
+- Introduce individual variability in clearance and volume of distribution.
+- Use reproducible random seeds.
+- Simulate drug responses across the generated population.
+- Compare individual patient results and population-level statistics.
+
+### 7. Data Management
+- Save and load simulation configurations.
+- Export individual simulation results to CSV.
+- Export population results to CSV.
+- Generate plain-text simulation reports.
+
+---
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Java | Core application development |
+| Java Swing | Graphical user interface |
+| AWT | GUI components and custom graphics |
+| Object-Oriented Programming | Application architecture and modularity |
+| Numerical Methods | Solving pharmacokinetic differential equations |
+| CSV / Properties | Data storage and export |
+| Git & GitHub | Version control and collaboration |
+| Eclipse IDE | Development environment |
+
+The application uses standard Java libraries and does not require external GUI or testing dependencies.
+
+---
+
+## System Architecture
+
+The application follows a modular architecture that separates mathematical computation, pharmacological modelling, user interaction and data management.
+
+The major components include:
+
+**1. Simulation Engine**
+- Compartment model implementations.
+- Differential equation calculations.
+- Numerical integration algorithms.
+- Dosing and simulation time management.
+
+**2. Models and Patient Configuration**
+- Drug and patient representations.
+- Patient-specific pharmacokinetic parameters.
+- Virtual patient generation.
+- Pharmacodynamic response models.
+
+**3. Analysis**
+- Pharmacokinetic metric calculations.
+- Therapeutic-window analysis.
+- Dose calculations and suitable-dose search.
+- Population-level statistical analysis.
+
+**4. Graphical User Interface**
+- Patient and drug configuration.
+- Dosing controls.
+- Simulation settings.
+- Individual and population result presentation.
+- Graphical concentration visualisation.
+
+**5. Data Management**
+- Configuration persistence.
+- CSV exports.
+- Text reports.
+
+The components communicate through defined interfaces and data structures to keep the application modular and maintainable.
+
+---
+
+## Team Responsibilities
+
+The project was developed collaboratively by three team members, with each member responsible for a major part of the application.
+
+### Awais Ahmed Kamil — Mathematical Simulation Engine
+
+**Primary responsibility:** Development of the mathematical and numerical engine responsible for simulating drug movement through the body.
+
+Main contributions:
+
+- Implementation of one-compartment, two-compartment and oral two-compartment models.
+- Development of differential equations governing drug movement.
+- Implementation of Euler, RK4 and adaptive RK45 numerical solvers.
+- Intravenous bolus, intravenous infusion and oral administration support.
+- Single and repeated dosing schedules.
+- Loading and maintenance dosing integration.
+- Simulation execution and time-series generation.
+- Compartment amount and concentration calculations.
+- Numerical validation and testing.
+
+### Sarim Ahmed — Patient and Pharmacological Modelling
+
+**Primary responsibility:** Development of patient-specific drug modelling, pharmacodynamics and population-level analysis.
+
+Main contributions:
+
+- Drug and patient model implementation.
+- Weight-based clearance and volume calculations.
+- Virtual patient population generation.
+- Patient variability and reproducible random generation.
+- Linear and sigmoid Emax pharmacodynamic models.
+- Effect-site concentration modelling.
+- Pharmacokinetic metric calculations.
+- Therapeutic-window analysis.
+- Loading-dose and maintenance-dose calculations.
+- Suitable-dose search and population analysis.
+
+### Muhammad Mustafa — GUI and Application Integration
+
+**Primary responsibility:** Development of the graphical interface and integration of the backend components into a usable desktop application.
+
+Main contributions:
+
+- Java Swing application interface.
+- Patient and drug configuration screens.
+- Dosing and simulation control panels.
+- Results presentation and concentration plotting.
+- Virtual population interface.
+- Input validation and user interaction.
+- Configuration saving and loading.
+- CSV and text report exports.
+- Integration of simulation and pharmacological modules.
+- Background execution and progress handling.
+
+### Shared Responsibilities
+
+All team members contributed to:
+
+- Overall project planning and architecture.
+- Defining interfaces and communication between modules.
+- Integration testing and debugging.
+- Version control and GitHub collaboration.
+- Requirement verification.
+- Project documentation and presentation.
+
+---
+
+## Pharmacokinetic Models
+
+The simulator supports three compartment-based pharmacokinetic models.
+
+| Model | Description |
+|---|---|
+| One-Compartment | Represents the body as a single compartment in which the drug is distributed and eliminated. |
+| Two-Compartment | Represents the body using central and peripheral compartments, allowing drug transfer between them. |
+| Oral Two-Compartment | Adds a gastrointestinal absorption compartment alongside central and peripheral compartments. |
+
+These models allow users to explore different drug administration and distribution behaviours.
+
+## Numerical Methods
+
+Pharmacokinetic models are represented using differential equations that require numerical integration to estimate drug concentrations over time.
+
+The application implements three numerical methods:
+
+- **Euler Method:** A basic numerical integration technique using the derivative at the beginning of each step.
+- **Fourth-Order Runge-Kutta (RK4):** A more accurate fixed-step integration method using multiple derivative evaluations per step.
+- **Adaptive Runge-Kutta (RK45):** An adaptive integration method that adjusts step size according to an error tolerance.
+
+Users can configure simulation parameters, including step size and adaptive solver settings.
+
+---
+
+## Virtual Patient Population
+
+An important feature of the simulator is its ability to model variability between individuals.
+
+Instead of simulating only one patient, the application can generate a population of virtual patients with varying characteristics.
+
+Population generation supports:
+
+- Configurable population size.
+- Mean and standard deviation of patient weight.
+- Independent variability in clearance and volume of distribution.
+- Seeded random generation for reproducibility.
+- Individual patient simulations using common drug and regimen settings.
+
+Results include individual patient metrics, concentration samples, population averages and therapeutic-window percentages.
+
+---
+
+## Installation and Execution
+
+### Requirements
+
+- Java Development Kit (JDK) 8 or newer.
+- Git (if cloning the repository).
+- A graphical desktop environment for running the Swing application.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/awaiskamil-dev/virtual-patient-simulator.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd virtual-patient-simulator
+```
+
+### 3. Build the Application
+
+On Linux/macOS:
+
+```bash
 ./build.sh
+```
+
+### 4. Run the Application
+
+```bash
 ./run.sh
+```
+
+### 5. Run Tests
+
+```bash
 ./test.sh
 ```
 
-`run.sh` builds and starts `gui.MainWindow` on Swing's Event Dispatch Thread. It needs an accessible graphical desktop. `test.sh` compiles and runs the standalone test programs with assertions enabled and headless Swing; no JUnit installation is needed. Build outputs are ignored under `build/`.
+### Running Through Eclipse
 
-With PowerShell and JDK 9 or newer:
+1. Open Eclipse.
+2. Select **File → Import → General → Existing Projects into Workspace**.
+3. Select the cloned repository directory.
+4. Configure a compatible JDK under Java Build Path.
+5. Locate `src/gui/MainWindow.java`.
+6. Run it using **Run As → Java Application**.
 
-```powershell
-New-Item -ItemType Directory -Force build/classes | Out-Null
-Get-ChildItem src -Recurse -Filter *.java | ForEach-Object { '"' + $_.FullName + '"' } | Set-Content -Encoding ascii build/sources.txt
-javac -encoding UTF-8 --release 8 -d build/classes '@build/sources.txt'
-java -cp build/classes gui.MainWindow
+The project also includes Eclipse configuration files for importing it directly into the workspace.
+
+---
+
+## Testing
+
+The project includes standalone Java test programs covering the mathematical backend and integrated application functionality.
+
+Testing covers:
+
+- Compartment model calculations.
+- Numerical solver behaviour.
+- Drug administration routes.
+- Dosing schedules and dose calculations.
+- Pharmacodynamic integration.
+- Patient-specific modelling.
+- Virtual population generation and simulations.
+- GUI configuration and interaction.
+- Input validation.
+- File saving, loading and exporting.
+- Integration between application components.
+
+The documented test suite contains 35 passing test programs.
+
+Run the complete test suite using:
+
+```bash
+./test.sh
 ```
 
-On JDK 8, replace `--release 8` with `-source 8 -target 8`.
+---
 
-## Eclipse and WindowBuilder
+## Screenshots
 
-1. In Eclipse, choose **File → Import → General → Existing Projects into Workspace** and select this repository directory. The supplied `.project` and `.classpath` describe an ordinary Java project.
-2. Under **Project → Properties → Java Build Path**, choose an installed JDK compatible with Java 8. If Eclipse cannot resolve the `JavaSE-1.8` execution environment, map that environment to an installed compatible JDK under **Preferences → Java → Installed JREs → Execution Environments**.
-3. `src` contains application packages. The second source entry includes only `tests/**` from the repository root, matching the existing `tests.simulation` and `tests.models` package names. Output folders are under `build/`.
-4. Run `src/gui/MainWindow.java` with **Run As → Java Application**.
-5. With WindowBuilder already available in Eclipse, use **Open With → WindowBuilder Editor** on the visual classes listed below. Application controllers and services are ordinary Java source, not form editors.
+Screenshots of the application's graphical interface and simulation results will be added here.
 
-The forms use explicit standard Swing components and layout managers, with constructors calling `initialize()`. WindowBuilder compatibility has **not** been verified by opening the files in WindowBuilder.
+### Main Application
 
-Open these source files with **Open With → WindowBuilder Editor**:
+![Main Application](docs/screenshots/main-window.png)
 
-- `src/gui/MainWindow.java` — application window, tabs and actions.
-- `src/gui/PatientDrugPanel.java` — patient, drug, therapeutic target and PD inputs.
-- `src/gui/DosingPanel.java` — dose builders, editable schedule and dose calculation controls.
-- `src/gui/SimulationPanel.java` — compartment model, solver, initial state and effect settings.
-- `src/gui/ResultsPanel.java` — individual results presentation.
-- `src/gui/PopulationPanel.java` — generation, population runs and population results.
+### Dosing Configuration
 
-`ConcentrationPlot.java` is a custom-painted Swing panel; edit its painting code in the Java editor. `InputController`, `ResultsController`, `SimulationService` and `WorkspaceFiles` hold application logic rather than visual forms.
+![Dosing Configuration](docs/screenshots/dosing.png)
 
-## Connected workflows
+### Model Configuration
 
-| Area | Controls and results |
-| --- | --- |
-| Patient | Weight and independent log-scale clearance/volume eta values; the existing backend calculates patient-specific clearance, central volume and elimination rate. |
-| Drug | Bioavailability, absorption rate, standard clearance/volume, compartment transfer rates, therapeutic bounds and target; all existing PD parameters are editable. |
-| Models/routes | One-compartment, two-compartment and oral two-compartment models. IV bolus and infusion work with all three models; oral doses require the oral model. IV doses enter the central compartment; oral doses enter the gut. |
-| Dosing | Single, regular repeated, loading-plus-maintenance builders, first-dose time shift, and an editable arbitrary schedule. Mixed routes and overlapping infusions are supported where the selected model permits them. **The active table is the schedule actually simulated.** |
-| Dose calculation | Backend target-based loading and maintenance amounts; bounded suitable-dose search ranks time within the therapeutic window, with toxic time as its tie-breaker. Calculations update the generator inputs; use a Build action to apply them to the active schedule. |
-| Simulation | Euler, RK4 and adaptive RK45; initial step, RK45 tolerance/min/max step, follow-up after the final administration ends, and optional initial compartment amounts. |
-| Pharmacodynamics | None, linear or sigmoid Emax response. Optional effect-site concentration is integrated with the chosen numerical solver using the backend derivative, beginning at zero. |
-| Individual analysis | Concentration/effect samples and plots, compartment amounts, Cmax, Tmax, AUC, terminal half-life estimate, accumulation, therapeutic-window duration, and steady-state average where applicable. Results retain their captured inputs when forms are subsequently edited. |
-| Population | Seeded generation with size, mean/SD weight and independent CL/V log variability; simulation of each generated patient under the captured common drug/regimen/model/solver settings. Per-patient metrics and samples plus population averages and therapeutic-window percentages. |
-| Files | Save/open input configurations as versioned UTF-8 `.properties`; export individual and population CSV data and plain-text reports, including captured settings. File work runs in background workers. |
+![Model Configuration](docs/screenshots/model.png)
 
-Simulations, dose searches, population generation/runs and file operations use `SwingWorker`. Simulation and population work can be cancelled; failed or cancelled runs retain the previous completed results. Progress is indeterminate for an individual run and counts completed patients for population runs.
+### Simulation Results
 
-## Model and integration limits
+![Simulation Results](docs/screenshots/simulation-results.png)
 
-- Defaults are illustrative, not fitted patient or drug data. The GUI uses the repository's calculations rather than adding a dosing recommendation model.
-- Suitable-dose search supports **one-compartment IV** and **oral two-compartment oral** regimens only. It uses regular doses starting at 0 h with zero initial compartment amounts; infusion duration must not exceed the interval and follow-up must be positive. Unsupported combinations produce an explicit error. It does not search the custom table or fit a target concentration by optimization.
-- Initial amounts are supplied in model state order: central for one-compartment; central, peripheral for two-compartment; gut, central, peripheral for oral two-compartment. Effect-site concentration always starts at zero.
-- Half-life is the backend estimate from the last five positive samples after the final administration ends. It can be unavailable when the tail is too short or not decreasing. Accumulation/steady-state estimates require an applicable repeated schedule; unavailable metrics display `N/A`. These values are sampling-dependent estimates, not clinical validation.
-- Population weights use the backend's truncated 40–150 kg distribution. Omega parameters scale independent normal draws on the log scale. The same schedule is applied to all patients; generation parameters are saved, while generated results are exported rather than re-imported as a session.
-- Resource guards bound schedules to 10,000 doses, populations to 1,000 patients, searches to 1,000 candidate doses, solver work to 500,000 steps and retained population samples to 1,000,000. Reduce duration/population size or increase the step when a guard is reached. Negative/nonfinite numerical outputs cause a visible error rather than being silently clamped.
-- The original `storage.FileManager`, `storage.ReportExporter`, `storage.InputValidator` and `analysis.SimulationMetrics` classes are placeholders. The GUI adds the documented properties/CSV/text file operations in `WorkspaceFiles`; no previous storage format or report engine existed to connect.
+### Virtual Patient Population
 
-## Validation
+![Virtual Patient Population](docs/screenshots/population.png)
 
-The original 29 standalone backend test programs passed before GUI changes. Application and tests compile against Java 8 APIs using the available OpenJDK 25.0.5.1. New tests cover the model/route/solver/regimen integration matrix, effect-site integration, dose-search infusion boundaries, GUI configuration and table edits, schedule builders, validation, population generation/reruns, and file roundtrips. Run `./test.sh` to see the current complete test list.
+---
 
-The complete suite currently contains **35 passing test programs**, including the 29 original programs. A real Swing window was launched on the available display; all five tabs, a 900 × 650 resized window, and a completed individual simulation were rendered and visually inspected. The Run action completed and enabled exports. Population generation, simulation, patient selection and reruns were exercised through Swing controls in headless tests.
+## Limitations
 
-Eclipse/WindowBuilder was not available for a WindowBuilder editing check. No Java, Eclipse or extra GUI libraries were installed.
+- Default patient and drug values are illustrative rather than clinically fitted.
+- Suitable-dose search supports only specific model and administration combinations.
+- Some pharmacokinetic metrics are estimates dependent on simulation sampling.
+- Population simulations use bounded parameter distributions.
+- The application is not intended for clinical decision-making.
+
+---
+
+## Future Improvements
+
+Potential future enhancements include:
+
+- Additional pharmacokinetic compartment models.
+- More advanced population variability distributions.
+- Expanded dose optimisation capabilities.
+- Additional pharmacodynamic response models.
+- Improved data visualisation and reporting.
+- More comprehensive simulation validation.
+- Enhanced user interface and usability.
+
+---
+
+## Repository
+
+**GitHub:** https://github.com/awaiskamil-dev/virtual-patient-simulator
+
+**Project:** Virtual Patient Simulator
+
+**Language:** Java
+
+**Application Type:** Desktop Application
+
+**Team Size:** 3 Members
+
+**Project Domain:** Pharmacokinetics and Pharmacodynamics
+
+---
+
+*Developed as a university Object-Oriented Programming project.*
